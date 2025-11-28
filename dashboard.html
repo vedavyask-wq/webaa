@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg-top:#eaf6ff;--bg-mid:#f7fbff;--primary:#0f3b57;--muted:#627d98}
+        *{box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;margin:0;color:#102a43;min-height:100vh;display:flex;flex-direction:column}
+        body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 300px at 10% 10%, rgba(44,123,229,0.06) 0%, transparent 20%),radial-gradient(500px 260px at 90% 80%, rgba(15,59,87,0.03) 0%, transparent 25%),linear-gradient(180deg,var(--bg-top),var(--bg-mid));pointer-events:none}
+        body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:0.28;background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 36px);pointer-events:none}
+        header{background:transparent;color:var(--primary);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:0.75rem;font-weight:700}
+        .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#2C7BE5,#0f3b57);display:flex;align-items:center;justify-content:center;color:white;font-size:16px}
+        nav a{color:rgba(16,42,67,0.9);text-decoration:none;margin-left:1rem;font-weight:600}
+        .top-actions{display:flex;justify-content:flex-end;padding:0.75rem 2rem;background:transparent}
+        .btn-logout{background:#c53030;color:#fff;padding:0.4rem 0.8rem;border-radius:6px;border:0;cursor:pointer}
+        .resume-container {display: flex; flex-direction: column; width: 100%; max-width: 900px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); margin:2rem auto;} 
+        @media (min-width: 768px) {.resume-container {flex-direction: row;}}
+        .left-column {background-color: #2C3E50; color: #ffffff; padding: 2.5rem 2rem; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;}
+        .profile-photo-container {margin-bottom: 2rem; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.15); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);} 
+        .profile-photo {width: 150px; height: 150px; border-radius: 50%; object-fit: cover;}
+        .left-column h3 {font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; margin-bottom: 1.5rem; margin-top: 0; width: 100%; text-align:left}
+        .left-column p, .left-column ul {font-size: 0.95rem; line-height: 1.6; margin: 0 0 1rem 0; padding: 0; list-style-type: none; text-align:left; width:100%}
+        .left-column ul li:before {content: "•"; color: #4CAF50; display: inline-block; width: 1em; margin-left: -1em}
+        .right-column {background-color: #ffffff; color: #333; padding: 2.5rem 3rem; flex: 2}
+        .right-column h1 {font-size: 2.25rem; font-weight: 700; color: #0f3b57; margin-top: 0; margin-bottom: 0.5rem}
+        .right-column .job-title {font-size: 1.05rem; font-weight: 400; color: #666; margin-bottom: 1.6rem}
+        .section-heading {font-size: 1.25rem; font-weight: 600; color: #0f3b57; border-bottom: 2px solid #e9eef6; padding-bottom: 0.5rem; margin-bottom: 1.2rem; margin-top: 1.8rem}
+    </style>
+</head>
+<body>
+
+    <div class="top-actions">
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="resume-container" id="resumeRoot">
+        <div class="left-column">
+            <div class="profile-photo-container">
+                <img id="profileImg" src="WhatsApp Image 2025-11-20 at 22.18.37_9f5774ff.jpg" alt="Profile" class="profile-photo">
+            </div>
+            <h3>Contact</h3>
+            <p><strong>Email:</strong> <span id="emailField">email@example.com</span></p>
+            <p><strong>Phone:</strong> <span id="phoneField">(123) 456-7890</span></p>
+            <p><strong>Location:</strong> <span id="locationField">Bengaluru</span></p>
+            <p><strong>LinkedIn:</strong> <span id="linkedinField">linkedin.com/in/anudeepr</span></p>
+
+            <h3>Skills</h3>
+            <ul id="skillsList">
+                <li>HTML & CSS</li>
+                <li>JavaScript (ES6+)</li>
+                <li>React & Angular</li>
+                <li>Node.js & Express</li>
+                <li>SQL & NoSQL Databases</li>
+                <li>Git & GitHub</li>
+            </ul>
+
+            <h3>Languages</h3>
+            <ul id="langList">
+                <li>English</li>
+                <li>Telugu</li>
+                <li>Kannada</li>
+            </ul>
+
+            <h3>Interests</h3>
+            <ul id="intList">
+                <li>Hiking</li>
+                <li>Photography</li>
+                <li>Cricket</li>
+            </ul>
+        </div>
+
+        <div class="right-column">
+            <h1 id="nameField">ANUDEEP R</h1>
+            <p class="job-title">Aspiring Software Developer</p>
+
+            <h2 class="section-heading">Objective</h2>
+            <p>
+                Highly motivated and detail-oriented computer science graduate with a strong foundation in full-stack development. Seeking an entry-level position to apply my skills in web technologies, contribute to innovative projects, and grow as a developer. Eager to learn from experienced professionals and solve real-world problems.
+            </p>
+
+            <h2 class="section-heading">Projects</h2>
+            <div class="experience-item">
+                <h4>E-commerce Web Application</h4>
+                <p>
+                    <ul>
+                        <li>Designed and developed a full-stack e-commerce site using <strong>React</strong> for the front end and <strong>Node.js</strong> with <strong>Express</strong> for the back end.</li>
+                        <li>Implemented a user authentication system with JSON Web Tokens (JWT) and managed product data using a <strong>MongoDB</strong> database.</li>
+                        <li>Created a responsive design that works seamlessly on desktop and mobile devices.</li>
+                    </ul>
+                </p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>Interactive Data Visualization Tool</h4>
+                <p>
+                    <ul>
+                        <li>Built an interactive dashboard to visualize public data sets, utilizing <strong>D3.js</strong> for dynamic charts and graphs.</li>
+                        <li>Wrote clean, commented <strong>JavaScript</strong> to handle user inputs and update the visualizations in real-time.</li>
+                        <li>Collaborated with a team of three to define project scope and deliver a final presentation.</li>
+                    </ul>
+                </p>
+            </div>
+
+            <h2 class="section-heading">Education</h2>
+            <div class="education-item">
+                <span class="date">Sep 2023 - May 2027</span>
+                <h4>B.E in Computer Science</h4>
+                <p>KS SCHOOL OF ENGINEERING AND MANAGEMENT</p>
+                <p>Graduated, CGPA: 3.0</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auth check
+        const logged = localStorage.getItem('loggedIn');
+        if (!logged) {
+            alert('You must be logged in to view this page');
+            location.href = 'login.html';
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+        const user = users[logged];
+        if (!user) {
+            alert('User not found. Please login.');
+            localStorage.removeItem('loggedIn');
+            location.href = 'login.html';
+        }
+
+        // Populate basic fields
+        document.getElementById('nameField').innerText = user.fullname || 'ANUDEEP R';
+        document.getElementById('emailField').innerText = user.email || '';
+        // other optional fields (phone/location/linkedin) could be saved later; keeping defaults
+
+        // logout -> clear session and go to logged-out confirmation page
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('loggedIn');
+            location.href = 'loggedout.html';
+        });
+    </script>
+</body>
+</html>

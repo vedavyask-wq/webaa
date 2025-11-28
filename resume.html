@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anudeep R - Resume</title>
+    <!-- Use Google Fonts for a professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General body and container styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background-color: #eef2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .resume-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive two-column layout */
+        @media (min-width: 768px) {
+            .resume-container {
+                flex-direction: row;
+            }
+        }
+
+        /* Left Column Styling (Dark background for contact info and skills) */
+        .left-column {
+            background-color: #2C3E50;
+            color: #ffffff;
+            padding: 2.5rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Center content horizontally */
+            text-align: center;
+        }
+        
+        /* Photo container and image styling */
+        .profile-photo-container {
+            margin-bottom: 2rem;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-photo {
+            width: 150px; /* Adjusted to 150px */
+            height: 150px; /* Adjusted to 150px */
+            border-radius: 50%;
+            object-fit: cover; /* Ensures the image fills the space without distortion */
+        }
+
+        .left-column h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #5d758f;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            margin-top: 0; /* Override default margin */
+            width: 100%; /* Ensure border spans full width */
+            text-align: left;
+        }
+        
+        .left-column p, .left-column ul {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 1rem 0;
+            padding: 0;
+            list-style-type: none;
+            text-align: left;
+            width: 100%; /* Ensure content aligns left */
+        }
+
+        .left-column ul li:before {
+            content: "•";
+            color: #4CAF50; /* A nice accent color for the bullet point */
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Right Column Styling (Light background for main content) */
+        .right-column {
+            background-color: #ffffff;
+            color: #333;
+            padding: 2.5rem 3rem;
+            flex: 2; /* This makes the right column wider */
+        }
+
+        .right-column h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .right-column .job-title {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2C3E50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 2rem;
+        }
+
+        .experience-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            color: #2C3E50;
+        }
+
+        .experience-item p {
+            margin: 0.3rem 0;
+            font-size: 0.95rem;
+        }
+
+        .experience-item .date {
+            float: right;
+            color: #777;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+            <div class="profile-photo-container">
+                <img src="WhatsApp Image 2025-11-20 at 22.18.37_9f5774ff.jpg" alt="A professional headshot of Anudeep R" class="profile-photo">
+            </div>
+            
+            <h3>Contact</h3>
+            <p><strong>Email:</strong> anudeep16@gmail.com</p>
+            <p><strong>Phone:</strong> (123) 456-7890</p>
+            <p><strong>Location:</strong> Bengaluru</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/anudeepr</p>
+
+            <h3>Skills</h3>
+            <ul>
+                <li>HTML & CSS</li>
+                <li>JavaScript (ES6+)</li>
+                <li>React & Angular</li>
+                <li>Node.js & Express</li>
+                <li>SQL & NoSQL Databases</li>
+                <li>Git & GitHub</li>
+            </ul>
+
+            <h3>Languages</h3>
+            <ul>
+                <li>English</li>
+                <li>Telugu</li>
+                <li>Kannada</li>
+            </ul>
+
+            <h3>Interests</h3>
+            <ul>
+                <li>Hiking</li>
+                <li>Photography</li>
+                <li>Cricket</li>
+            </ul>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+            <h1>ANUDEEP R</h1>
+            <p class="job-title">Aspiring Software Developer</p>
+
+            <h2 class="section-heading">Objective</h2>
+            <p>
+                Highly motivated and detail-oriented computer science graduate with a strong foundation in full-stack development. Seeking an entry-level position to apply my skills in web technologies, contribute to innovative projects, and grow as a developer. Eager to learn from experienced professionals and solve real-world problems.
+            </p>
+
+            <h2 class="section-heading">Projects</h2>
+            <div class="experience-item">
+                <h4>E-commerce Web Application</h4>
+                <p>
+                    <ul>
+                        <li>Designed and developed a full-stack e-commerce site using *React* for the front end and *Node.js* with *Express* for the back end.</li>
+                        <li>Implemented a user authentication system with JSON Web Tokens (JWT) and managed product data using a *MongoDB* database.</li>
+                        <li>Created a responsive design that works seamlessly on desktop and mobile devices.</li>
+                    </ul>
+                </p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>Interactive Data Visualization Tool</h4>
+                <p>
+                    <ul>
+                        <li>Built an interactive dashboard to visualize public data sets, utilizing *D3.js* for dynamic charts and graphs.</li>
+                        <li>Wrote clean, commented *JavaScript* to handle user inputs and update the visualizations in real-time.</li>
+                        <li>Collaborated with a team of three to define project scope and deliver a final presentation.</li>
+                    </ul>
+                </p>
+            </div>
+
+            <h2 class="section-heading">Education</h2>
+            <div class="education-item">
+                <span class="date">Sep 2023 - May 2027</span>
+                <h4>B.E in Computer Science</h4>
+                <p>KS SCHOOL OF ENGINEERING AND MANAGEMENT</p>
+                <p>Graduated, CGPA: 3.0</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

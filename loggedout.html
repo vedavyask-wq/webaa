@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logged Out — ResumeHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg-top:#eaf6ff;--bg-mid:#f7fbff;--primary:#0f3b57;--muted:#627d98}
+    *{box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;margin:0;color:#102a43;min-height:100vh;display:flex;flex-direction:column}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 300px at 10% 10%, rgba(44,123,229,0.06) 0%, transparent 20%),radial-gradient(500px 260px at 90% 80%, rgba(15,59,87,0.03) 0%, transparent 25%),linear-gradient(180deg,var(--bg-top),var(--bg-mid));pointer-events:none}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:0.28;background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 36px);pointer-events:none}
+    header{background:transparent;color:var(--primary);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:0.75rem;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#2C7BE5,#0f3b57);display:flex;align-items:center;justify-content:center;color:white;font-size:16px}
+    main{max-width:900px;margin:3rem auto;padding:1rem;width:100%}
+    .card{background:white;padding:2rem;border-radius:10px;box-shadow:0 12px 40px rgba(12,44,68,0.08);text-align:center}
+    .btn{display:inline-block;margin-top:1rem;padding:0.6rem 1.2rem;border-radius:6px;background:var(--primary);color:#fff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">RH</div><div>ResumeHub</div></div>
+  </header>
+  <main>
+    <div class="card">
+      <h1>You've been logged out</h1>
+      <p>You have successfully logged out of your account.</p>
+      <a class="btn" href="login.html">Login again</a>
+      <a class="btn" style="margin-left:8px;background:#4a5568" href="index.html">Home</a>
+    </div>
+  </main>
+</body>
+</html>
+
+

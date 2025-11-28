@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f4f7fb;--card:#ffffff;--primary:#0f3b57;--accent:#2C7BE5}
+    *{box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem}
+    .form-wrap{max-width:920px;width:100%;display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:start}
+    .form-panel{background:var(--card);padding:2rem;border-radius:10px;box-shadow:0 12px 40px rgba(2,6,23,0.06)}
+    .info-panel{padding:1.6rem;border-radius:10px;background:linear-gradient(180deg,rgba(12,44,68,0.04),white);box-shadow:0 8px 30px rgba(2,6,23,0.04)}
+    h2{margin:0 0 0.5rem}
+    label{display:block;margin-top:0.75rem;color:#213547;font-weight:600;font-size:0.95rem}
+    input{width:100%;padding:0.65rem;border-radius:8px;border:1px solid #e3e8ee;margin-top:0.35rem;font-size:0.95rem}
+    button{margin-top:1.2rem;padding:0.7rem 1rem;border-radius:8px;background:var(--primary);color:#fff;border:0;font-weight:600}
+    .muted{font-size:0.95rem;color:#627d98;margin-top:0.75rem}
+    .small{font-size:0.9rem;color:#5a6b7a}
+    @media (max-width:900px){.form-wrap{grid-template-columns:1fr}.info-panel{order:2}}
+  </style>
+</head>
+<body>
+  <div class="form-wrap">
+    <div class="form-panel">
+      <h2>Create your account</h2>
+      <p class="small">Register to save your resume locally. Use a valid email — this demo keeps data in your browser only.</p>
+      <form id="regForm">
+        <label for="fullname">Full name</label>
+        <input id="fullname" name="fullname" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required>
+
+        <button type="submit">Save & Continue</button>
+      </form>
+      <p class="muted">Already have an account? <a href="login.html">Click here to login</a></p>
+    </div>
+
+    <aside class="info-panel">
+      <h3 style="margin-top:0">Quick tips</h3>
+      <ul style="padding-left:1.05rem;color:#213547">
+        <li>Use a strong password with letters and numbers</li>
+        <li>We recommend using a personal email</li>
+        <li>All data is stored locally in your browser (localStorage)</li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+      if (!fullname || !email || !password) { alert('Please fill all fields'); return }
+      if (password !== confirmPass) { alert('Passwords do not match'); return }
+
+      // load users map from localStorage
+      const stored = JSON.parse(localStorage.getItem('users') || '{}');
+      if (stored[email]) {
+        if (!window.confirm('An account with this email exists. Overwrite?')) return;
+      }
+      stored[email] = { fullname, email, password };
+      localStorage.setItem('users', JSON.stringify(stored));
+      alert('Account saved. You can now login.');
+      location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

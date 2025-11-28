@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In — ResumeHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg-top:#eaf6ff;--bg-mid:#f7fbff;--primary:#0f3b57;--accent:#2C7BE5;--muted:#627d98}
+    *{box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;margin:0;color:#102a43;min-height:100vh;display:flex;flex-direction:column}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 300px at 10% 10%, rgba(44,123,229,0.06) 0%, transparent 20%),radial-gradient(500px 260px at 90% 80%, rgba(15,59,87,0.03) 0%, transparent 25%),linear-gradient(180deg,var(--bg-top),var(--bg-mid));pointer-events:none}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:0.28;background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 36px);pointer-events:none}
+    header{background:transparent;color:var(--primary);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:0.75rem;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0f3b57);display:flex;align-items:center;justify-content:center;color:white;font-size:16px}
+    nav a{color:rgba(16,42,67,0.9);text-decoration:none;margin-left:1rem;font-weight:600}
+    main{max-width:1100px;margin:3rem auto;padding:1rem;width:100%}
+    .form-wrap{display:flex;justify-content:center}
+    .card{width:420px;background:linear-gradient(180deg,rgba(255,255,255,0.95),#ffffff);padding:2rem;border-radius:12px;box-shadow:0 12px 40px rgba(12,44,68,0.08);border:1px solid rgba(12,44,68,0.04)}
+    h2{margin:0 0 0.5rem}
+    label{display:block;margin-top:0.75rem;color:#213547;font-weight:600}
+    input{width:100%;padding:0.65rem;margin-top:0.35rem;border-radius:8px;border:1px solid #e3e8ee}
+    button{margin-top:1.2rem;padding:0.7rem 1rem;border-radius:8px;background:var(--primary);color:#fff;border:0;font-weight:700}
+    .small{display:block;margin-top:0.8rem;color:var(--muted)}
+    footer{max-width:1100px;margin:2rem auto;color:#486581;font-size:0.9rem;text-align:center}
+    @media (max-width:560px){.card{width:100%;padding:1rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">RH</div><div>ResumeHub</div></div>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-wrap">
+      <div class="card">
+        <h2>Sign in to your account</h2>
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" required>
+          <button type="submit">Login</button>
+        </form>
+        <p class="small">Don't have an account? <a href="details.html">Create one</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="year"></span> ResumeHub</footer>
+
+  <script>document.getElementById('year').innerText=new Date().getFullYear();</script>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const users = JSON.parse(localStorage.getItem('users') || '{}');
+      const user = users[email];
+      if (!user || user.password !== password) { alert('Invalid email or password'); return }
+      // set logged in
+      localStorage.setItem('loggedIn', email);
+      location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
